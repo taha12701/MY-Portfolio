@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Syed Taha Ahmed | Full-Stack Web Developer</title>
+<meta name="description" content="Portfolio of Syed Taha Ahmed, Full-Stack Web Developer specializing in React, Next.js, Node.js and modern web experiences." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ebblue: '#3B82F6',
+          neonpurple: '#8B5CF6',
+          cyanx: '#06B6D4',
+          pinkx: '#EC4899',
+          deepblack: '#050505',
+          darkgray: '#0F172A',
+        },
+        fontFamily: {
+          display: ['Space Grotesk', 'sans-serif'],
+          sans: ['Inter', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+</head>
+
+<body class="bg-deepblack text-white antialiased">
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="font-display text-3xl font-bold"><span class="text-gradient">&lt;Taha /&gt;</span></div>
+    <div id="loader-bar"><div id="loader-fill"></div></div>
+    <div class="font-mono text-xs text-slate-500"><span id="loader-pct">0</span>% — compiling experience...</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-6 lg:px-12 py-4 flex items-center justify-between transition-colors duration-300 border-b border-transparent">
+    <a href="#home" class="font-display font-bold text-xl tracking-tight relative z-10">
+      <span class="text-gradient">&lt;Taha /&gt;</span>
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-8 font-mono text-sm text-slate-300">
+      <li><a href="#home" class="nav-link">home</a></li>
+      <li><a href="#about" class="nav-link">about</a></li>
+      <li><a href="#skills" class="nav-link">skills</a></li>
+      <li><a href="#projects" class="nav-link">projects</a></li>
+      <li><a href="#services" class="nav-link">services</a></li>
+      <li><a href="#experience" class="nav-link">journey</a></li>
+      <li><a href="#testimonials" class="nav-link">reviews</a></li>
+    </ul>
+
+    <a href="#contact" class="magnetic hidden lg:inline-flex items-center gap-2 btn-primary text-white text-sm font-medium px-5 py-2.5 rounded-full transition-shadow duration-300 relative z-10">
+      Let's Talk <i class="fa-solid fa-arrow-right text-xs"></i>
+    </a>
+
+    <button id="menuBtn" class="lg:hidden relative z-10 w-9 h-9 flex flex-col items-center justify-center gap-1.5" aria-label="Toggle menu">
+      <span class="block w-6 h-px bg-white transition-all" id="bar1"></span>
+      <span class="block w-6 h-px bg-white transition-all" id="bar2"></span>
+      <span class="block w-6 h-px bg-white transition-all" id="bar3"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="fixed inset-0 z-40 bg-deepblack/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 font-mono text-xl transition-opacity duration-300 opacity-0 pointer-events-none">
+    <a href="#home" class="mobile-link nav-link">home</a>
+    <a href="#about" class="mobile-link nav-link">about</a>
+    <a href="#skills" class="mobile-link nav-link">skills</a>
+    <a href="#projects" class="mobile-link nav-link">projects</a>
+    <a href="#services" class="mobile-link nav-link">services</a>
+    <a href="#experience" class="mobile-link nav-link">journey</a>
+    <a href="#testimonials" class="mobile-link nav-link">reviews</a>
+    <a href="#contact" class="mobile-link btn-primary text-white px-6 py-2.5 rounded-full text-base">Contact Me</a>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden grid-overlay">
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full -z-0"></canvas>
+
+    <div class="blob bg-ebblue w-[480px] h-[480px] -top-32 -left-32" style="animation:blob1 18s ease-in-out infinite;"></div>
+    <div class="blob bg-pinkx w-[420px] h-[420px] bottom-0 right-0" style="animation:blob2 22s ease-in-out infinite;"></div>
+    <div class="blob bg-neonpurple w-[360px] h-[360px] top-1/3 right-1/4" style="animation:blob3 20s ease-in-out infinite;"></div>
+
+    <!-- Floating tech badges -->
+    <div class="hidden md:flex absolute top-[22%] left-[8%] glass rounded-2xl px-4 py-2 font-mono text-xs items-center gap-2 text-cyan-300" style="animation:float 7s ease-in-out infinite;">
+      <i class="fa-brands fa-react"></i> React
+    </div>
+    <div class="hidden md:flex absolute top-[18%] right-[10%] glass rounded-2xl px-4 py-2 font-mono text-xs items-center gap-2 text-purple-300" style="animation:float 8s ease-in-out infinite; animation-delay:.6s;">
+      <i class="fa-brands fa-node-js"></i> Node.js
+    </div>
+    <div class="hidden md:flex absolute bottom-[28%] left-[12%] glass rounded-2xl px-4 py-2 font-mono text-xs items-center gap-2 text-blue-300" style="animation:float 6.5s ease-in-out infinite; animation-delay:1.1s;">
+      <span class="font-bold">TS</span> TypeScript
+    </div>
+    <div class="hidden md:flex absolute bottom-[20%] right-[14%] glass rounded-2xl px-4 py-2 font-mono text-xs items-center gap-2 text-pink-300" style="animation:float 7.5s ease-in-out infinite; animation-delay:.3s;">
+      <span class="font-bold">▲</span> Next.js
+    </div>
+    <div class="hidden lg:flex absolute top-[48%] left-[4%] glass rounded-2xl px-4 py-2 font-mono text-xs items-center gap-2 text-cyan-200" style="animation:float 9s ease-in-out infinite; animation-delay:.8s;">
+      <i class="fa-solid fa-wind"></i> Tailwind
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+      <div class="inline-flex items-center glass rounded-full px-4 py-1.5 font-mono text-xs text-cyan-300 mb-7 reveal" style="--d:.05s">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse mr-2"></span>
+        status: available_for_work
+      </div>
+
+      <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-[5.5rem] leading-[1.05] tracking-tight reveal" style="--d:.12s">
+        Syed Taha<br><span class="text-gradient">Ahmed</span>
+      </h1>
+
+      <p class="mt-6 text-lg sm:text-2xl text-slate-300 font-light reveal" style="--d:.22s">
+        Crafting Exceptional Digital Experiences
+      </p>
+
+      <div class="mt-5 font-mono text-base sm:text-lg text-cyan-300 h-7 reveal" style="--d:.3s">
+        <span id="roleText"></span><span class="type-cursor"></span>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4 reveal" style="--d:.4s">
+        <a href="#projects" class="magnetic btn-primary text-white font-medium px-7 py-3.5 rounded-full transition-shadow duration-300 inline-flex items-center gap-2">
+          View Projects <i class="fa-solid fa-arrow-down text-sm"></i>
+        </a>
+        <a href="#contact" class="magnetic btn-outline glass text-white font-medium px-7 py-3.5 rounded-full transition-shadow duration-300 inline-flex items-center gap-2">
+          Contact Me <i class="fa-regular fa-paper-plane text-sm"></i>
+        </a>
+      </div>
+    </div>
+
+    <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-400 font-mono text-[11px] z-10">
+      scroll
+      <span class="w-px h-8 bg-gradient-to-b from-cyan-400 to-transparent block"></span>
+    </a>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="relative py-28 px-6 lg:px-12">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal" style="--d:0s">
+        <span class="file-tag glass inline-block px-3 py-1 rounded-full text-cyan-400">~/about.tsx</span>
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-5 mb-12 reveal" style="--d:.05s">
+        Building things that <span class="text-gradient">matter</span>
+      </h2>
+
+      <div class="grid lg:grid-cols-2 gap-14 items-start">
+        <div class="space-y-5 text-slate-300 leading-relaxed text-base sm:text-lg reveal" style="--d:.1s">
+          <p>I'm a full-stack web developer who enjoys turning complex problems into clean, intuitive products. My toolkit spans the entire stack — from pixel-perfect React interfaces to robust Node.js APIs and well-structured databases.</p>
+          <p>I care about the details most people skip: smooth transitions, accessible markup, sensible loading states, and code that's easy for the next developer — often future me — to read and extend.</p>
+          <p>When I'm not shipping features, I'm exploring new frameworks, refining my design eye, and looking for the next interesting problem worth solving.</p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <span class="font-mono text-xs glass px-3 py-1.5 rounded-full text-slate-300">scalable apps</span>
+            <span class="font-mono text-xs glass px-3 py-1.5 rounded-full text-slate-300">modern UI/UX</span>
+            <span class="font-mono text-xs glass px-3 py-1.5 rounded-full text-slate-300">clean code</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-5 reveal" style="--d:.2s">
+          <div class="glass glow-card rounded-2xl p-6 text-center">
+            <div class="font-display text-4xl font-bold text-gradient counter" data-target="3">0</div>
+            <div class="font-mono text-xs text-slate-400 mt-2">years experience</div>
+          </div>
+          <div class="glass glow-card rounded-2xl p-6 text-center">
+            <div class="font-display text-4xl font-bold text-gradient counter" data-target="40">0</div>
+            <div class="font-mono text-xs text-slate-400 mt-2">projects shipped</div>
+          </div>
+          <div class="glass glow-card rounded-2xl p-6 text-center">
+            <div class="font-display text-4xl font-bold text-gradient counter" data-target="20">0</div>
+            <div class="font-mono text-xs text-slate-400 mt-2">technologies</div>
+          </div>
+          <div class="glass glow-card rounded-2xl p-6 text-center">
+            <div class="font-display text-4xl font-bold text-gradient"><span class="counter" data-target="100">0</span>%</div>
+            <div class="font-mono text-xs text-slate-400 mt-2">client focus</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="relative py-28 px-6 lg:px-12 bg-darkgray/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal" style="--d:0s">
+        <span class="file-tag glass inline-block px-3 py-1 rounded-full text-purple-400">~/skills.config.ts</span>
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-5 mb-12 reveal" style="--d:.05s">
+        My Tech <span class="text-gradient">Stack</span>
+      </h2>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Frontend -->
+        <div class="glass glow-card rounded-2xl p-7 reveal" style="--d:.05s">
+          <h3 class="font-display text-xl font-semibold mb-5 flex items-center gap-2"><i class="fa-solid fa-display text-cyanx"></i> Frontend</h3>
+          <div class="space-y-4">
+            <div class="skill-row" data-skill="HTML5" data-pct="95"></div>
+            <div class="skill-row" data-skill="CSS3" data-pct="92"></div>
+            <div class="skill-row" data-skill="JavaScript" data-pct="90"></div>
+            <div class="skill-row" data-skill="TypeScript" data-pct="85"></div>
+            <div class="skill-row" data-skill="React" data-pct="92"></div>
+            <div class="skill-row" data-skill="Next.js" data-pct="88"></div>
+            <div class="skill-row" data-skill="Tailwind CSS" data-pct="90"></div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="glass glow-card rounded-2xl p-7 reveal" style="--d:.1s">
+          <h3 class="font-display text-xl font-semibold mb-5 flex items-center gap-2"><i class="fa-solid fa-server text-ebblue"></i> Backend</h3>
+          <div class="space-y-4">
+            <div class="skill-row" data-skill="Node.js" data-pct="88"></div>
+            <div class="skill-row" data-skill="Express.js" data-pct="85"></div>
+            <div class="skill-row" data-skill="REST APIs" data-pct="90"></div>
+            <div class="skill-row" data-skill="GraphQL" data-pct="78"></div>
+          </div>
+        </div>
+
+        <!-- Database -->
+        <div class="glass glow-card rounded-2xl p-7 reveal" style="--d:.15s">
+          <h3 class="font-display text-xl font-semibold mb-5 flex items-center gap-2"><i class="fa-solid fa-database text-pinkx"></i> Database</h3>
+          <div class="space-y-4">
+            <div class="skill-row" data-skill="MongoDB" data-pct="85"></div>
+            <div class="skill-row" data-skill="PostgreSQL" data-pct="80"></div>
+            <div class="skill-row" data-skill="MySQL" data-pct="78"></div>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="glass glow-card rounded-2xl p-7 reveal" style="--d:.2s">
+          <h3 class="font-display text-xl font-semibold mb-5 flex items-center gap-2"><i class="fa-solid fa-toolbox text-neonpurple"></i> Tools</h3>
+          <div class="space-y-4">
+            <div class="skill-row" data-skill="Git" data-pct="92"></div>
+            <div class="skill-row" data-skill="GitHub" data-pct="90"></div>
+            <div class="skill-row" data-skill="Docker" data-pct="75"></div>
+            <div class="skill-row" data-skill="Figma" data-pct="80"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="relative py-28 px-6 lg:px-12">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal" style="--d:0s">
+        <span class="file-tag glass inline-block px-3 py-1 rounded-full text-cyan-400">~/projects/index.tsx</span>
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-5 mb-12 reveal" style="--d:.05s">
+        Selected <span class="text-gradient">Work</span>
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Project 1 -->
+        <div class="tilt glass rounded-2xl overflow-hidden glow-card reveal" style="--d:.05s">
+          <div class="relative h-56 bg-gradient-to-br from-ebblue/30 via-neonpurple/30 to-deepblack flex items-center justify-center overflow-hidden">
+            <div class="absolute top-3 left-3 flex gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-400/70"></span>
+            </div>
+            <i class="fa-solid fa-cart-shopping text-6xl text-white/20"></i>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display text-xl font-semibold mb-2">NexCommerce</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">A full-stack e-commerce platform with product catalogs, cart, secure checkout, and an admin dashboard for managing orders and inventory.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-cyan-300">Next.js</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-cyan-300">TypeScript</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-cyan-300">PostgreSQL</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-cyan-300">Stripe</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="magnetic text-sm font-medium inline-flex items-center gap-2 text-white hover:text-cyanx transition-colors"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+              <a href="#" class="magnetic text-sm font-medium inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors"><i class="fa-brands fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="tilt glass rounded-2xl overflow-hidden glow-card reveal" style="--d:.1s">
+          <div class="relative h-56 bg-gradient-to-br from-pinkx/30 via-neonpurple/30 to-deepblack flex items-center justify-center overflow-hidden">
+            <div class="absolute top-3 left-3 flex gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-400/70"></span>
+            </div>
+            <i class="fa-solid fa-list-check text-6xl text-white/20"></i>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display text-xl font-semibold mb-2">TaskFlow</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">A collaborative project management tool with real-time boards, task assignments, and live activity updates for distributed teams.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-pink-300">React</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-pink-300">Express</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-pink-300">MongoDB</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-pink-300">Socket.io</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="magnetic text-sm font-medium inline-flex items-center gap-2 text-white hover:text-cyanx transition-colors"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+              <a href="#" class="magnetic text-sm font-medium inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors"><i class="fa-brands fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="tilt glass rounded-2xl overflow-hidden glow-card reveal" style="--d:.15s">
+          <div class="relative h-56 bg-gradient-to-br from-cyanx/30 via-ebblue/30 to-deepblack flex items-center justify-center overflow-hidden">
+            <div class="absolute top-3 left-3 flex gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-400/70"></span>
+            </div>
+            <i class="fa-solid fa-users text-6xl text-white/20"></i>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display text-xl font-semibold mb-2">DevConnect</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">A social platform where developers showcase projects, follow each other, and discover work — powered by a GraphQL API.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-purple-300">Next.js</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-purple-300">GraphQL</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-purple-300">Prisma</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-purple-300">PostgreSQL</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="magnetic text-sm font-medium inline-flex items-center gap-2 text-white hover:text-cyanx transition-colors"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+              <a href="#" class="magnetic text-sm font-medium inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors"><i class="fa-brands fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="tilt glass rounded-2xl overflow-hidden glow-card reveal" style="--d:.2s">
+          <div class="relative h-56 bg-gradient-to-br from-neonpurple/30 via-pinkx/30 to-deepblack flex items-center justify-center overflow-hidden">
+            <div class="absolute top-3 left-3 flex gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-400/70"></span>
+            </div>
+            <i class="fa-solid fa-chart-line text-6xl text-white/20"></i>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display text-xl font-semibold mb-2">FinTrack</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">A personal finance dashboard for tracking spending, setting budgets, and visualizing trends with interactive charts.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-cyan-300">React</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-cyan-300">Node.js</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-cyan-300">MySQL</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full glass text-cyan-300">Chart.js</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="magnetic text-sm font-medium inline-flex items-center gap-2 text-white hover:text-cyanx transition-colors"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+              <a href="#" class="magnetic text-sm font-medium inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors"><i class="fa-brands fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="relative py-28 px-6 lg:px-12 bg-darkgray/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal" style="--d:0s">
+        <span class="file-tag glass inline-block px-3 py-1 rounded-full text-pink-400">~/services.ts</span>
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-5 mb-12 reveal" style="--d:.05s">
+        What I <span class="text-gradient">Do</span>
+      </h2>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass glow-card rounded-2xl p-8 reveal" style="--d:.05s">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-ebblue to-neonpurple flex items-center justify-center mb-5"><i class="fa-solid fa-code text-lg"></i></div>
+          <h3 class="font-display text-lg font-semibold mb-2">Web Development</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">End-to-end builds from idea to deployment — architecture, development, and launch handled with care.</p>
+        </div>
+        <div class="glass glow-card rounded-2xl p-8 reveal" style="--d:.1s">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyanx to-ebblue flex items-center justify-center mb-5"><i class="fa-solid fa-layer-group text-lg"></i></div>
+          <h3 class="font-display text-lg font-semibold mb-2">Frontend Development</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Responsive, accessible interfaces built with React and modern CSS, tuned for smooth interactions.</p>
+        </div>
+        <div class="glass glow-card rounded-2xl p-8 reveal" style="--d:.15s">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neonpurple to-pinkx flex items-center justify-center mb-5"><i class="fa-solid fa-server text-lg"></i></div>
+          <h3 class="font-display text-lg font-semibold mb-2">Backend Development</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Scalable APIs and server logic with Node.js and Express, built to perform under real load.</p>
+        </div>
+        <div class="glass glow-card rounded-2xl p-8 reveal" style="--d:.2s">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pinkx to-ebblue flex items-center justify-center mb-5"><i class="fa-solid fa-plug text-lg"></i></div>
+          <h3 class="font-display text-lg font-semibold mb-2">API Development</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">RESTful and GraphQL APIs designed with clear documentation and predictable behavior.</p>
+        </div>
+        <div class="glass glow-card rounded-2xl p-8 reveal" style="--d:.25s">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-ebblue to-cyanx flex items-center justify-center mb-5"><i class="fa-solid fa-mobile-screen-button text-lg"></i></div>
+          <h3 class="font-display text-lg font-semibold mb-2">Responsive Design</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Layouts that adapt cleanly across devices, from compact mobile screens to large displays.</p>
+        </div>
+        <div class="glass glow-card rounded-2xl p-8 reveal" style="--d:.3s">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neonpurple to-cyanx flex items-center justify-center mb-5"><i class="fa-solid fa-gauge-high text-lg"></i></div>
+          <h3 class="font-display text-lg font-semibold mb-2">Performance Optimization</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Faster load times and smoother UX through code-splitting, caching, and focused audits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE / JOURNEY ============ -->
+  <section id="experience" class="relative py-28 px-6 lg:px-12">
+    <div class="max-w-4xl mx-auto">
+      <div class="reveal" style="--d:0s">
+        <span class="file-tag glass inline-block px-3 py-1 rounded-full text-cyan-400">~/journey.log</span>
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-5 mb-16 reveal" style="--d:.05s">
+        My <span class="text-gradient">Journey</span>
+      </h2>
+
+      <div class="relative pl-10 sm:pl-14">
+        <div class="absolute left-3 sm:left-5 top-0 bottom-0 w-px bg-gradient-to-b from-cyanx via-neonpurple to-pinkx"></div>
+
+        <div class="relative mb-12 reveal" style="--d:.05s">
+          <span class="absolute -left-10 sm:-left-14 top-1 w-4 h-4 rounded-full bg-cyanx shadow-[0_0_15px_3px_rgba(6,182,212,.6)]"></span>
+          <div class="glass glow-card rounded-2xl p-6">
+            <span class="font-mono text-xs text-cyanx">2021</span>
+            <h3 class="font-display text-lg font-semibold mt-1 mb-1">First lines of code</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Started with HTML &amp; CSS and got hooked on building things for the web — small pages quickly turned into a real habit.</p>
+          </div>
+        </div>
+
+        <div class="relative mb-12 reveal" style="--d:.1s">
+          <span class="absolute -left-10 sm:-left-14 top-1 w-4 h-4 rounded-full bg-ebblue shadow-[0_0_15px_3px_rgba(59,130,246,.6)]"></span>
+          <div class="glass glow-card rounded-2xl p-6">
+            <span class="font-mono text-xs text-ebblue">2022</span>
+            <h3 class="font-display text-lg font-semibold mt-1 mb-1">Diving into JavaScript &amp; React</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Learned JavaScript deeply and moved into React, building interactive UI clones and small frontend projects.</p>
+          </div>
+        </div>
+
+        <div class="relative mb-12 reveal" style="--d:.15s">
+          <span class="absolute -left-10 sm:-left-14 top-1 w-4 h-4 rounded-full bg-neonpurple shadow-[0_0_15px_3px_rgba(139,92,246,.6)]"></span>
+          <div class="glass glow-card rounded-2xl p-6">
+            <span class="font-mono text-xs text-neonpurple">2023</span>
+            <h3 class="font-display text-lg font-semibold mt-1 mb-1">Going full-stack</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Expanded into the backend with Node.js, Express, and databases — started building complete full-stack applications.</p>
+          </div>
+        </div>
+
+        <div class="relative mb-12 reveal" style="--d:.2s">
+          <span class="absolute -left-10 sm:-left-14 top-1 w-4 h-4 rounded-full bg-pinkx shadow-[0_0_15px_3px_rgba(236,72,153,.6)]"></span>
+          <div class="glass glow-card rounded-2xl p-6">
+            <span class="font-mono text-xs text-pinkx">2024</span>
+            <h3 class="font-display text-lg font-semibold mt-1 mb-1">Freelancing &amp; client work</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Began taking on freelance projects, delivering full-stack builds for clients and refining a design-focused workflow.</p>
+          </div>
+        </div>
+
+        <div class="relative reveal" style="--d:.25s">
+          <span class="absolute -left-10 sm:-left-14 top-1 w-4 h-4 rounded-full bg-cyanx shadow-[0_0_15px_3px_rgba(6,182,212,.6)] animate-pulse"></span>
+          <div class="glass glow-card rounded-2xl p-6">
+            <span class="font-mono text-xs text-cyanx">2025 — Present</span>
+            <h3 class="font-display text-lg font-semibold mt-1 mb-1">Modern tooling &amp; polished UX</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Working with Next.js, TypeScript, and modern tooling — focused on performance, accessibility, and refined interface details.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section id="testimonials" class="relative py-28 px-6 lg:px-12 bg-darkgray/30">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="reveal" style="--d:0s">
+        <span class="file-tag glass inline-block px-3 py-1 rounded-full text-purple-400">~/testimonials.json</span>
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-5 mb-12 reveal" style="--d:.05s">
+        Client <span class="text-gradient">Feedback</span>
+      </h2>
+
+      <div class="relative reveal" style="--d:.1s">
+        <div class="t-slide active">
+          <div class="glass glow-card rounded-2xl p-8 sm:p-10">
+            <div class="flex justify-center gap-1 text-yellow-400 mb-5">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-slate-300 text-lg leading-relaxed mb-7">"Taha took our idea from a rough sketch to a polished product faster than we expected. Communication was clear at every step of the way."</p>
+            <div class="flex items-center justify-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-ebblue to-neonpurple flex items-center justify-center font-display font-bold">AK</div>
+              <div class="text-left">
+                <div class="font-semibold">Ayesha Khan</div>
+                <div class="text-xs text-slate-400 font-mono">Startup Founder</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-slide">
+          <div class="glass glow-card rounded-2xl p-8 sm:p-10">
+            <div class="flex justify-center gap-1 text-yellow-400 mb-5">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-slate-300 text-lg leading-relaxed mb-7">"Clean code, thoughtful UI decisions, and he actually cares about performance. Exactly what we needed for our dashboard rebuild."</p>
+            <div class="flex items-center justify-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyanx to-pinkx flex items-center justify-center font-display font-bold">DC</div>
+              <div class="text-left">
+                <div class="font-semibold">Daniel Cole</div>
+                <div class="text-xs text-slate-400 font-mono">Product Manager</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-slide">
+          <div class="glass glow-card rounded-2xl p-8 sm:p-10">
+            <div class="flex justify-center gap-1 text-yellow-400 mb-5">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-slate-300 text-lg leading-relaxed mb-7">"Reliable, detail-oriented, and easy to work with. The final site looked far more premium than what we originally asked for."</p>
+            <div class="flex items-center justify-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neonpurple to-ebblue flex items-center justify-center font-display font-bold">MS</div>
+              <div class="text-left">
+                <div class="font-semibold">Maria Santos</div>
+                <div class="text-xs text-slate-400 font-mono">Marketing Lead</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-6 mt-8">
+          <button id="tPrev" class="magnetic w-11 h-11 rounded-full glass flex items-center justify-center hover:text-cyanx transition-colors" aria-label="Previous testimonial"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="flex gap-2" id="tDots"></div>
+          <button id="tNext" class="magnetic w-11 h-11 rounded-full glass flex items-center justify-center hover:text-cyanx transition-colors" aria-label="Next testimonial"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="relative py-28 px-6 lg:px-12">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal" style="--d:0s">
+        <span class="file-tag glass inline-block px-3 py-1 rounded-full text-cyan-400">~/contact.tsx</span>
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-5 mb-12 reveal" style="--d:.05s">
+        Let's build something <span class="text-gradient">great</span>
+      </h2>
+
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div class="reveal" style="--d:.1s">
+          <p class="text-slate-300 text-lg leading-relaxed mb-8">Have a project in mind, a role to discuss, or just want to say hello? My inbox is always open — I try to respond to every message.</p>
+
+          <div class="space-y-5">
+            <a href="mailto:s.tahaahmed23@gmail.com" class="magnetic flex items-center gap-4 glass glow-card rounded-2xl p-5">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-ebblue to-neonpurple flex items-center justify-center"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <div class="font-mono text-xs text-slate-400">email</div>
+                <div class="font-medium">s.tahaahmed23@gmail.com</div>
+              </div>
+            </a>
+
+            <div class="flex gap-4 pt-2">
+              <a href="#" class="magnetic w-11 h-11 rounded-full glass flex items-center justify-center hover:text-cyanx transition-colors" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a href="#" class="magnetic w-11 h-11 rounded-full glass flex items-center justify-center hover:text-cyanx transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" class="magnetic w-11 h-11 rounded-full glass flex items-center justify-center hover:text-cyanx transition-colors" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" style="--d:.2s">
+          <form id="contactForm" class="glass glow-card rounded-2xl p-7 sm:p-8 space-y-5" novalidate>
+            <div>
+              <label for="name" class="block font-mono text-xs text-slate-400 mb-2">name</label>
+              <input id="name" name="name" type="text" required class="input-field w-full rounded-xl px-4 py-3 text-sm" placeholder="Your name" />
+              <p class="error-msg hidden text-xs text-pinkx mt-1.5 font-mono">Please enter your name.</p>
+            </div>
+            <div>
+              <label for="email" class="block font-mono text-xs text-slate-400 mb-2">email</label>
+              <input id="email" name="email" type="email" required class="input-field w-full rounded-xl px-4 py-3 text-sm" placeholder="you@example.com" />
+              <p class="error-msg hidden text-xs text-pinkx mt-1.5 font-mono">Please enter a valid email.</p>
+            </div>
+            <div>
+              <label for="message" class="block font-mono text-xs text-slate-400 mb-2">message</label>
+              <textarea id="message" name="message" rows="4" required class="input-field w-full rounded-xl px-4 py-3 text-sm resize-none" placeholder="Tell me about your project..."></textarea>
+              <p class="error-msg hidden text-xs text-pinkx mt-1.5 font-mono">Please write a short message.</p>
+            </div>
+
+            <button type="submit" id="submitBtn" class="magnetic w-full btn-primary text-white font-medium px-7 py-3.5 rounded-full transition-shadow duration-300 inline-flex items-center justify-center gap-2">
+              <span id="submitLabel">Send Message</span>
+              <i class="fa-solid fa-paper-plane text-sm"></i>
+            </button>
+
+            <div id="successMsg" class="hidden text-center text-sm font-mono text-cyanx pt-2">
+              <i class="fa-solid fa-circle-check mr-1"></i> Message ready — opening your email client...
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="relative border-t border-white/5 px-6 lg:px-12 py-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <a href="#home" class="font-display font-bold text-xl"><span class="text-gradient">&lt;Taha /&gt;</span></a>
+
+      <ul class="flex flex-wrap items-center gap-6 font-mono text-xs text-slate-400">
+        <li><a href="#about" class="nav-link">about</a></li>
+        <li><a href="#projects" class="nav-link">projects</a></li>
+        <li><a href="#services" class="nav-link">services</a></li>
+        <li><a href="#contact" class="nav-link">contact</a></li>
+      </ul>
+
+      <div class="flex gap-4">
+        <a href="#" class="magnetic w-9 h-9 rounded-full glass flex items-center justify-center hover:text-cyanx transition-colors" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" class="magnetic w-9 h-9 rounded-full glass flex items-center justify-center hover:text-cyanx transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="mailto:s.tahaahmed23@gmail.com" class="magnetic w-9 h-9 rounded-full glass flex items-center justify-center hover:text-cyanx transition-colors" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/5 text-center font-mono text-xs text-slate-500">
+      © 2026 Syed Taha Ahmed — Crafted with care, code, and a little too much coffee.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
